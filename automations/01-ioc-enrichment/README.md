@@ -1,108 +1,62 @@
-# Automation 1 — IOC Enrichment & Verdict
+# Workflow 1 — IOC Enrichment & Verdict
 
-**Goal:** an analyst (or another tool) sends an indicator of compromise — an IP, URL, or file hash — and the story returns an enriched verdict in seconds.
+**Goal:** an analyst (or another tool) sends an indicator of compromise — an IP, URL, or file hash — and the workflow returns an enriched verdict in seconds.
 
 ```
-Webhook  →  Enrich (URLhaus / AbuseIPDB)  →  Decide verdict  →  Format + route
+Webhook  →  Enrich (SANS ISC DShield)  →  Build verdict
 ```
 
-Build time: ~1–2 hours. Difficulty: starter.
+Import file: [`../../workflows/01-ioc-enrichment.json`](../../workflows/01-ioc-enrichment.json). Build time if recreating by hand: ~30–60 min.
 
 ---
 
-## The flow, action by action
+## The nodes
 
 ### 1. Webhook — "Receive IOC"
-- **Action type:** Webhook
-- Gives you a URL you POST to. Expects JSON like:
-  ```json
-  { "indicator": "45.95.147.23", "type": "ip" }
-  ```
-- Tines exposes the body as `{{.receive_ioc.body.indicator}}` and `{{.receive_ioc.body.type}}`.
+- **Method:** POST, **Path:** `ioc-enrichment`, **Respond:** *When last node finishes*.
+- Expects JSON like `{ "indicator": "45.95.147.23", "type": "ip" }`.
+- Incoming data is available as `{{ $json.body.indicator }}` and `{{ $json.body.type }}`.
 
-### 2. Trigger — "Route by type" (optional but clean)
-Split IP vs URL so each hits the right enrichment API. Use a **Trigger** action per branch:
-- IP branch rule: `{{.receive_ioc.body.type}}` **equals** `ip`
-- URL branch rule: `{{.receive_ioc.body.type}}` **equals** `url`
-
-### 3a. HTTP Request — "Enrich IP (AbuseIPDB)"
+### 2. HTTP Request — "Enrich (SANS ISC DShield)"
 - **Method:** GET
-- **URL:** `https://api.abuseipdb.com/api/v2/check`
-- **Query / payload:**
-  ```
-  ipAddress = {{.receive_ioc.body.indicator}}
-  maxAgeInDays = 90
-  ```
-- **Headers:**
-  ```
-  Key    = {{.CREDENTIAL.abuseipdb}}
-  Accept = application/json
-  ```
-- Returns `abuseConfidenceScore` (0–100), `totalReports`, `countryCode`, etc.
+- **URL:** `=https://isc.sans.edu/api/ip/{{ $json.body.indicator }}?json`
+- **Options → Response → Never Error:** on (so a miss doesn't fail the run).
+- Keyless. Returns `ip.count` (reports), `ip.attacks`, `ip.threatfeeds`, `ip.asname`, `ip.ascountry`.
 
-### 3b. HTTP Request — "Enrich URL (URLhaus)" — *no key needed*
-- **Method:** POST
-- **URL:** `https://urlhaus-api.abuse.ch/v1/url/`
-- **Content type:** form / url-encoded
-- **Payload:**
-  ```
-  url = {{.receive_ioc.body.indicator}}
-  ```
-- Returns `query_status` (`ok` / `no_results`), `threat`, `url_status` (online/offline), `tags`.
-
-> For a bare host/IP against URLhaus instead, POST to `https://urlhaus-api.abuse.ch/v1/host/` with `host = {{...indicator}}`.
-
-### 4. Trigger — "Is it malicious?"
-Decide the verdict. Example rules (any one true → malicious):
-- `{{.enrich_ip.body.data.abuseConfidenceScore}}` **greater than** `50`
-- `{{.enrich_url.body.query_status}}` **equals** `ok`
-
-### 5. Event Transform — "Build verdict"
-Shape a clean result object:
+### 3. Code — "Build Verdict"
+Turns the raw feed into a clean verdict object:
 ```json
 {
-  "indicator": "{{.receive_ioc.body.indicator}}",
-  "type": "{{.receive_ioc.body.type}}",
+  "indicator": "45.95.147.23",
+  "type": "ip",
   "verdict": "malicious",
-  "confidence": "{{.enrich_ip.body.data.abuseConfidenceScore}}",
-  "sources": ["AbuseIPDB", "URLhaus"],
-  "checked_at": "{{DATE(NOW)}}"
+  "confidence": 90,
+  "signals": { "reports": 1200, "attacks": 40, "threat_feeds": ["..."], "as": "...", "country": "..." },
+  "sources": ["SANS ISC DShield"],
+  "checked_at": "2026-12-25T09:14:00Z"
 }
 ```
-(Add a parallel "clean" branch off the Trigger's *else* path with `"verdict": "clean"`.)
-
-### 6. Output — send it somewhere
-Pick one:
-- **Send Email** action to your SOC inbox, or
-- **HTTP Request** to a Slack incoming webhook, or
-- just leave the Event Transform as the final log event (simplest for a demo).
-
-**Slack body example:**
-```
-*IOC verdict: {{.build_verdict.verdict | upcase}}*
-Indicator: `{{.build_verdict.indicator}}` ({{.build_verdict.type}})
-Confidence: {{.build_verdict.confidence}}  •  Sources: AbuseIPDB, URLhaus
-```
+Scoring: `reports` and `attacks` add confidence; presence on any threat feed adds 40. `confidence ≥ 60 → malicious`, `≥ 20 → suspicious`, else `clean`. Non-IP types return `unknown` (ISC is IP-only).
 
 ---
 
-## Credentials (do NOT commit these)
+## Going live / upgrades
 
-In Tines: **Team → Credentials → New credential → Text**, name it `abuseipdb`, paste your free API key. Reference it as `{{.CREDENTIAL.abuseipdb}}`. Get a free key at <https://www.abuseipdb.com/account/api>. URLhaus needs none.
+**AbuseIPDB (richer IP reputation).** Add an HTTP Request node:
+- **URL:** `https://api.abuseipdb.com/api/v2/check`, **Query:** `ipAddress={{ $json.body.indicator }}`, `maxAgeInDays=90`
+- **Header:** `Key` = your AbuseIPDB key (store it as an n8n **credential** or env var — never hard-code).
+- Free key: <https://www.abuseipdb.com/account/api>.
+
+**URL / hash indicators.** Add a URLhaus node (`POST https://urlhaus-api.abuse.ch/v1/url/`, body `url=...`). abuse.ch now requires a free account Auth-Key header.
+
+**Output.** Append a Slack / email / "Respond to Webhook" node after *Build Verdict* to notify instead of just returning JSON.
 
 ## Test it
-
 ```bash
-# malicious-ish IP example (synthetic)
-curl -X POST "$WEBHOOK_URL" \
-  -H "Content-Type: application/json" \
-  -d @../../sample-data/ioc-ip.json
-
-# URL example
-curl -X POST "$WEBHOOK_URL" \
-  -H "Content-Type: application/json" \
-  -d @../../sample-data/ioc-url.json
+# arm the test webhook (click "Execute workflow" in n8n first), then:
+curl -X POST "http://localhost:5678/webhook-test/ioc-enrichment" \
+  -H "Content-Type: application/json" -d @../../sample-data/ioc-ip.json
 ```
 
 ## Why this matters
-Enrichment + external API calls + conditional verdicts are the bread-and-butter of SOC automation. This is the smallest story that proves you understand the pattern end to end.
+Enrichment + external API calls + conditional verdicts are the bread-and-butter of SOC automation. This is the smallest workflow that proves the pattern end to end.

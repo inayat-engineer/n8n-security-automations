@@ -1,0 +1,57 @@
+{
+  "name": "IOC Enrichment & Verdict",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ioc-enrichment",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook-ioc",
+      "name": "Receive IOC",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-320, 300],
+      "webhookId": "ioc-enrichment"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://isc.sans.edu/api/ip/{{ $json.body.indicator }}?json",
+        "options": {
+          "response": { "response": { "neverError": true } }
+        }
+      },
+      "id": "node-http-isc",
+      "name": "Enrich (SANS ISC DShield)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-60, 300],
+      "onError": "continueRegularOutput",
+      "notes": "Keyless threat intel. For URLs use URLhaus; for richer IP reputation add an AbuseIPDB node (free key)."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a verdict from the SANS ISC DShield enrichment.\n// ISC returns { ip: { count, attacks, threatfeeds, asname, ascountry, ... } }\nconst input = $input.first().json;\nconst ioc = $('Receive IOC').first().json.body || {};\nconst indicator = ioc.indicator || '';\nconst type = ioc.type || 'ip';\n\nconst ipData = (input && input.ip) ? input.ip : {};\nconst reports = Number(ipData.count || 0);\nconst attacks = Number(ipData.attacks || 0);\nconst threatfeeds = ipData.threatfeeds ? Object.keys(ipData.threatfeeds) : [];\n\n// Scoring: reports/attacks + presence on any threat feed\nlet confidence = 0;\nif (reports > 0) confidence += Math.min(reports, 50);\nif (attacks > 0) confidence += Math.min(attacks, 30);\nif (threatfeeds.length > 0) confidence += 40;\nconfidence = Math.min(confidence, 100);\n\nlet verdict = 'clean';\nif (confidence >= 60) verdict = 'malicious';\nelse if (confidence >= 20) verdict = 'suspicious';\n\nif (type !== 'ip') {\n  verdict = 'unknown';\n  confidence = 0;\n}\n\nreturn [{ json: {\n  indicator,\n  type,\n  verdict,\n  confidence,\n  signals: {\n    reports,\n    attacks,\n    threat_feeds: threatfeeds,\n    as: ipData.asname || null,\n    country: ipData.ascountry || null\n  },\n  sources: ['SANS ISC DShield'],\n  note: type !== 'ip' ? 'ISC covers IPs only — add URLhaus for URL/hash enrichment' : undefined,\n  checked_at: new Date().toISOString()\n}}];"
+      },
+      "id": "node-code-verdict",
+      "name": "Build Verdict",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [200, 300]
+    }
+  ],
+  "connections": {
+    "Receive IOC": {
+      "main": [[{ "node": "Enrich (SANS ISC DShield)", "type": "main", "index": 0 }]]
+    },
+    "Enrich (SANS ISC DShield)": {
+      "main": [[{ "node": "Build Verdict", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {},
+  "meta": { "templatecredsSetupCompleted": true }
+}

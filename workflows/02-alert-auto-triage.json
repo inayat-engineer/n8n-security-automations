@@ -1,0 +1,159 @@
+{
+  "name": "Alert Auto-Triage",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "alert-triage",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook-alert",
+      "name": "Receive Alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-640, 300],
+      "webhookId": "alert-triage"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deduplicate on alert_id using workflow static data (persists across runs).\nconst staticData = $getWorkflowStaticData('global');\nstaticData.seen = staticData.seen || [];\nconst alert = $json.body || {};\nconst id = alert.alert_id || '';\nconst isDup = staticData.seen.includes(id);\nif (!isDup && id) staticData.seen.push(id);\n// keep the list bounded for a long-running demo\nif (staticData.seen.length > 500) staticData.seen = staticData.seen.slice(-500);\nreturn [{ json: { alert, _duplicate: isDup } }];"
+      },
+      "id": "node-code-dedup",
+      "name": "Dedup Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            {
+              "id": "cond-dup",
+              "leftValue": "={{ $json._duplicate }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-dup",
+      "name": "Duplicate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-160, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const alert = $json.alert || {};\nreturn [{ json: { alert_id: alert.alert_id, disposition: 'dropped_duplicate', reason: 'alert_id already seen in this run window', dropped_at: new Date().toISOString() } }];"
+      },
+      "id": "node-code-drop",
+      "name": "Drop (duplicate)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [80, 120]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://isc.sans.edu/api/ip/{{ $json.alert.src_ip }}?json",
+        "options": {
+          "response": { "response": { "neverError": true } }
+        }
+      },
+      "id": "node-http-isc2",
+      "name": "Enrich Source IP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [80, 440],
+      "onError": "continueRegularOutput",
+      "notes": "Keyless SANS ISC DShield. Swap/add AbuseIPDB (free key) for richer reputation."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rule-based severity scoring — rebuilds the triage-guard pipeline.\nconst isc = ($input.first().json && $input.first().json.ip) ? $input.first().json.ip : {};\nconst alert = $('Dedup Check').first().json.alert || {};\n\nconst reports = Number(isc.count || 0);\nconst attacks = Number(isc.attacks || 0);\nconst feeds = isc.threatfeeds ? Object.keys(isc.threatfeeds).length : 0;\n\nconst HIGH_RISK_MITRE = ['T1059','T1486','T1003','T1490','T1047'];\nconst CROWN_JEWELS = ['DC-01','FILESRV-02'];\nconst PRIV_USERS = ['svc_backup','sysadmin','administrator','root'];\n\nlet score = 0;\nconst factors = [];\nif (reports > 50 || feeds > 0) { score += 40; factors.push('high IP reputation hit (+40)'); }\nelse if (reports > 0 || attacks > 0) { score += 20; factors.push('some IP reputation signal (+20)'); }\n\nconst mitre = alert.mitre || [];\nif (mitre.some(m => HIGH_RISK_MITRE.some(h => String(m).startsWith(h)))) { score += 30; factors.push('high-risk MITRE technique (+30)'); }\nif (CROWN_JEWELS.includes(alert.host) || PRIV_USERS.includes(alert.user)) { score += 20; factors.push('crown-jewel host / privileged user (+20)'); }\nif (String(alert.severity_hint || '').toLowerCase() === 'high') { score += 15; factors.push('source severity hint high (+15)'); }\n\nlet band = 'low';\nif (score >= 60) band = 'high';\nelse if (score >= 30) band = 'medium';\n\nreturn [{ json: {\n  alert_id: alert.alert_id,\n  rule: alert.rule,\n  src_ip: alert.src_ip,\n  user: alert.user,\n  host: alert.host,\n  mitre,\n  score,\n  band,\n  factors,\n  enrichment: { reports, attacks, threat_feeds: feeds, as: isc.asname || null },\n  scored_at: new Date().toISOString()\n}}];"
+      },
+      "id": "node-code-score",
+      "name": "Severity Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [320, 440]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            {
+              "id": "cond-high",
+              "leftValue": "={{ $json.band }}",
+              "rightValue": "high",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-route",
+      "name": "Route by Band",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [560, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $json;\nreturn [{ json: {\n  alert_id: s.alert_id,\n  disposition: 'escalated',\n  action: 'ticket opened + on-call notified',\n  band: s.band,\n  score: s.score,\n  factors: s.factors,\n  routed_at: new Date().toISOString()\n}}];"
+      },
+      "id": "node-code-escalate",
+      "name": "Escalate (ticket + notify)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [800, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $json;\nreturn [{ json: {\n  alert_id: s.alert_id,\n  disposition: 'auto-closed',\n  action: 'logged, no analyst action needed',\n  band: s.band,\n  score: s.score,\n  routed_at: new Date().toISOString()\n}}];"
+      },
+      "id": "node-code-autoclose",
+      "name": "Auto-close (log)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [800, 560]
+    }
+  ],
+  "connections": {
+    "Receive Alert": {
+      "main": [[{ "node": "Dedup Check", "type": "main", "index": 0 }]]
+    },
+    "Dedup Check": {
+      "main": [[{ "node": "Duplicate?", "type": "main", "index": 0 }]]
+    },
+    "Duplicate?": {
+      "main": [
+        [{ "node": "Drop (duplicate)", "type": "main", "index": 0 }],
+        [{ "node": "Enrich Source IP", "type": "main", "index": 0 }]
+      ]
+    },
+    "Enrich Source IP": {
+      "main": [[{ "node": "Severity Score", "type": "main", "index": 0 }]]
+    },
+    "Severity Score": {
+      "main": [[{ "node": "Route by Band", "type": "main", "index": 0 }]]
+    },
+    "Route by Band": {
+      "main": [
+        [{ "node": "Escalate (ticket + notify)", "type": "main", "index": 0 }],
+        [{ "node": "Auto-close (log)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {},
+  "meta": { "templatecredsSetupCompleted": true }
+}

@@ -1,24 +1,24 @@
 # Build & publish checklist
 
-The repo scaffolding, guides, and sample data are done. These steps need **you** (Tines login / recording / posting) — the guides make each one fast.
+Repo scaffolding, importable workflows, guides, and sample data are done. Remaining
+steps are quick once n8n is running locally.
 
-## 1. Build in Tines Community Edition
-- [ ] Sign up at <https://www.tines.com/pricing> (Community — free, no card).
-- [ ] Build **Automation 1 (IOC Enrichment)** following `automations/01-ioc-enrichment/README.md` (~1–2h).
-- [ ] Build **Automation 2 (Alert Auto-Triage)** following `automations/02-alert-auto-triage/README.md` (~half day).
-- [ ] Add an `abuseipdb` text credential (free key); URLhaus needs none.
+## 1. Run n8n + import
+- [ ] `npx n8n` (or `n8n start`) → open <http://localhost:5678>.
+- [ ] Workflows → **Import from File** → `workflows/01-ioc-enrichment.json`.
+- [ ] Repeat for `workflows/02-alert-auto-triage.json`.
 
 ## 2. Test with the sample data
-- [ ] Copy each story's webhook URL into `$WEBHOOK_URL` and run the `curl` commands in the guides.
-- [ ] Fire the `sample-data/batch/` set at the triage story; note the escalate / auto-close / dedup counts.
+- [ ] Open a workflow → **Execute workflow** (arms the test webhook) → curl a sample payload (see each guide).
+- [ ] Toggle **Active** and fire the `sample-data/batch/` set at the triage workflow; note escalate / auto-close / dedup counts.
 
-## 3. Export + capture
-- [ ] Export each story (**⋯ → Export**) into `stories/`.
+## 3. Capture
 - [ ] Screenshot both canvases into `screenshots/`.
-- [ ] Record a 30–60s GIF of each story running (a run with the webhook event flowing through).
+- [ ] Record a 30–60s GIF of each workflow running (an execution lighting up the nodes).
+- [ ] (Re-)export each workflow if you changed it: **⋯ → Download**, overwrite the file in `workflows/`.
 
 ## 4. Publish
-- [ ] Push the repo to GitHub (ask Claude — can do this via `gh`).
+- [ ] Push updates to GitHub (ask Claude — via `gh`).
 - [ ] Post on LinkedIn with the GitHub link + a demo GIF (draft ready — ask Claude).
 
-> Tip: the best LinkedIn line is the triage ratio from step 2 — real numbers from your own run.
+> Tip: the strongest LinkedIn line is the triage ratio from step 2 — real numbers from your own run.
