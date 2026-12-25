@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11003","rule":"Ransomware-style mass file rename","severity_hint":"high","src_ip":"91.219.236.18","user":"ahmed","host":"FILESRV-02","mitre":["T1486"],"observed_at":"2026-12-25T09:31:00Z"}

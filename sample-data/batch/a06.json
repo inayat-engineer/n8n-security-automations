@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11006","rule":"Scheduled task created","severity_hint":"low","src_ip":"10.4.11.20","user":"sysadmin","host":"WKS-040","mitre":["T1053.005"],"observed_at":"2026-12-25T08:55:00Z"}

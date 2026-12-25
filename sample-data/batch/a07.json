@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11007","rule":"DNS query to newly-registered domain","severity_hint":"low","src_ip":"10.4.13.7","user":"lchen","host":"WKS-301","mitre":["T1071.004"],"observed_at":"2026-12-25T09:05:00Z"}

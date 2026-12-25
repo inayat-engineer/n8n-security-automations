@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11005","rule":"USB mass storage connected","severity_hint":"low","src_ip":"10.4.9.51","user":"ktan","host":"WKS-233","mitre":["T1091"],"observed_at":"2026-12-25T08:40:00Z"}

@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11002","rule":"LSASS memory access","severity_hint":"high","src_ip":"185.220.101.4","user":"svc_backup","host":"DC-01","mitre":["T1003.001"],"observed_at":"2026-12-25T09:20:00Z"}

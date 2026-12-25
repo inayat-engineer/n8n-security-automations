@@ -1,0 +1,11 @@
+{
+  "alert_id": "EDR-2026-10231",
+  "rule": "Suspicious PowerShell EncodedCommand",
+  "severity_hint": "medium",
+  "src_ip": "45.95.147.23",
+  "user": "jdoe",
+  "host": "WKS-204",
+  "mitre": ["T1059.001"],
+  "raw": "powershell.exe -enc SQBFAFgA...",
+  "observed_at": "2026-12-25T09:14:00Z"
+}

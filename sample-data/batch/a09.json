@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11009","rule":"Cleartext password in command line","severity_hint":"low","src_ip":"10.4.8.33","user":"devops","host":"BUILD-01","mitre":["T1552.001"],"observed_at":"2026-12-25T09:18:00Z"}

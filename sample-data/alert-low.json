@@ -1,0 +1,11 @@
+{
+  "alert_id": "EDR-2026-10244",
+  "rule": "Multiple failed logins then success",
+  "severity_hint": "low",
+  "src_ip": "10.4.12.9",
+  "user": "mrossi",
+  "host": "WKS-118",
+  "mitre": ["T1110"],
+  "raw": "4 failed, 1 success within 2m from corporate subnet",
+  "observed_at": "2026-12-25T08:02:00Z"
+}

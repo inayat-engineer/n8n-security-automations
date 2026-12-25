@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11008","rule":"Office spawns cmd.exe","severity_hint":"medium","src_ip":"10.4.10.14","user":"bgarcia","host":"WKS-112","mitre":["T1204.002"],"observed_at":"2026-12-25T09:12:00Z"}

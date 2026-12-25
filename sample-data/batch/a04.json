@@ -1,0 +1,1 @@
+{"alert_id":"EDR-2026-11004","rule":"Multiple failed logins then success","severity_hint":"low","src_ip":"10.4.12.9","user":"mrossi","host":"WKS-118","mitre":["T1110"],"observed_at":"2026-12-25T08:02:00Z"}
