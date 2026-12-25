@@ -89,10 +89,10 @@
           "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
           "conditions": [
             {
-              "id": "cond-high",
+              "id": "cond-not-low",
               "leftValue": "={{ $json.band }}",
-              "rightValue": "high",
-              "operator": { "type": "string", "operation": "equals" }
+              "rightValue": "low",
+              "operator": { "type": "string", "operation": "notEquals" }
             }
           ],
           "combinator": "and"

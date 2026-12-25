@@ -67,6 +67,8 @@ node tools/eval.mjs         # 115 labelled incidents -> accuracy 93%, precision 
 
 The triage scorer isn't just tuned to look good on a demo batch — it's measured against **115 human-labelled incidents** (100 malicious, 15 benign) from my [triage-guard](https://github.com/inayat-engineer/triage-guard) project, which labelled real attack scenarios from the public OTRF Security-Datasets.
 
+**How it's measured:** for each of the 115 incidents, the scorer's decision (`escalate` when the band is `medium`/`high`, else `auto-close`) is compared to the incident's human verdict (`malicious` → should escalate, `benign` → should auto-close); a match counts as correct. Reproduce with `node tools/eval.mjs` ([`tools/eval.mjs`](tools/eval.mjs) over [`sample-data/labeled-alerts.json`](sample-data/labeled-alerts.json)).
+
 ```
 $ node tools/eval.mjs
 Accuracy  93.0%
