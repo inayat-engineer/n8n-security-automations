@@ -1,0 +1,1320 @@
+[
+  {
+    "alert_id": "SDWIN-190301125905/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1222.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190301125905/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1059.001",
+      "T1087.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190301174830/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190301174830/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.006",
+      "T1033"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190319020147/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1069.001"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190319020729/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1087.001"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190319023812/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190319023812/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1547.001",
+      "T1059.001",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190319024742/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1053.005",
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190319131123/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190319131123/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1550.002",
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190319145126/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1550.002",
+      "T1550.003"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190403133337/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190403133337/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1574.001",
+      "T1021.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190403133337/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1574.001",
+      "T1021.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518182022/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1059.005",
+      "T1059.001",
+      "T1562.001",
+      "T1033"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518184306/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190518184306/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1546.003",
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518184306/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190518200432/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1055",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518201207/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1069.002"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518201207/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1069.002"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518202151/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518210125/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190518210125/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.002",
+      "T1569.002",
+      "T1543.003",
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518210652/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021",
+      "T1569.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518210652/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021",
+      "T1569.002",
+      "T1543.003",
+      "T1059.001",
+      "T1562.001",
+      "T1033"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518211052/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.003",
+      "T1059.001",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518211456/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518211456/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.006",
+      "T1059.001",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518213907/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1047",
+      "T1127.001",
+      "T1021.002",
+      "T1059.001",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518221344/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-190518221344/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1055.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518224039/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1069.001",
+      "T1059.001"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518230752/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1558",
+      "T1033"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518235535/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.004"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190518235535/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.004"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190519005224/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1049"
+    ],
+    "severity_hint": "low",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190519005224/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1049",
+      "T1059.001"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190625103712/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-190625133822/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-191027055035/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-191027223020/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.004"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-191225045202/it001/1",
+    "host": "it001",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1112",
+      "T1003"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200609225055/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-200721232741/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.010",
+      "T1059.001",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200722001847/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1547.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200724174200/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1546.003",
+      "T1047"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200805020926/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200806015757/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1570",
+      "T1021.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200806030120/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-200806031938/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-200806035621/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1047",
+      "T1021"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200806115603/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200806115603/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.006",
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200806130039/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1069.002"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200807103913/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200904032946/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1548.002",
+      "T1112",
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200914080546/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1047",
+      "T1136.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200914080546/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1136.001",
+      "T1047"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200916232559/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1210"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200917174542/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.003"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200918145959/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-200918145959/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.003"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200921001437/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-200921001437/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1047",
+      "T1059.001",
+      "T1562.001",
+      "T1033"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200921175806/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-200921175806/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1053.005",
+      "T1059.001",
+      "T1562.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200921230246/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1550.002",
+      "T1134.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-200922042230/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201009173318/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-201009173318/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1047"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201009173318/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1574.001",
+      "T1021.002",
+      "T1047"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201009183000/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [],
+    "severity_hint": "low",
+    "expected": "auto-close"
+  },
+  {
+    "alert_id": "SDWIN-201009183000/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1574.001",
+      "T1021.003",
+      "T1021.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201012183248/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218",
+      "T1055"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201017061100/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1220",
+      "T1057"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201018195009/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201018225619/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201019002900/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.002",
+      "T1006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201019033054/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.004",
+      "T1569.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201019224718/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1037.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201019232515/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.013",
+      "T1055.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201021001911/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1562.004"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201021204544/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1543.003"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022002145/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022013121/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.002"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022015432/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.003",
+      "T1548.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022022144/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.005"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022025808/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.005",
+      "T1059.001",
+      "T1518.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022035214/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218.005",
+      "T1547.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022042947/mordordc/1",
+    "host": "mordordc",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1558.003",
+      "T1021.006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022042947/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1110.003",
+      "T1558.003",
+      "T1135",
+      "T1021.006"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022042947/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.006",
+      "T1135"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201022042947/workstation7/1",
+    "host": "workstation7",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1021.006",
+      "T1135"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201023020513/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1218"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201023023651/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1197",
+      "T1105"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201023031210/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1055.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201026235835/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1055"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201029202324/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1069.002",
+      "T1087.002"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201102163918/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1082",
+      "T1012"
+    ],
+    "severity_hint": "medium",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201219070027/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1053.005",
+      "T1036.004"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201219070027/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1053.005"
+    ],
+    "severity_hint": "low",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201219075059/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1053.005"
+    ],
+    "severity_hint": "low",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-201219075059/workstation6/1",
+    "host": "workstation6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1053.005"
+    ],
+    "severity_hint": "low",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-210314014019/mxs01/1",
+    "host": "mxs01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1190",
+      "T1505.003",
+      "T1033"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-210611210814/workstation5/1",
+    "host": "workstation5",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1134.001",
+      "T1543.003",
+      "T1105"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-220630130349/pedro-computer/1",
+    "host": "pedro-computer",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1562.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-220705170038/desktop-cqf82l6/1",
+    "host": "desktop-cqf82l6",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1562.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-220708104215/pedro01/1",
+    "host": "pedro01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-220708104300/pedro01/2",
+    "host": "pedro01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-220803205800/pedro01/1",
+    "host": "pedro01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1562.002",
+      "T1112",
+      "T1059.001"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-220803205800/pedro01/2",
+    "host": "pedro01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1562.002",
+      "T1112"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-230718151900/dc01/1",
+    "host": "dc01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1003.003"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  },
+  {
+    "alert_id": "SDWIN-230720004300/dc01/1",
+    "host": "dc01",
+    "user": null,
+    "src_ip": null,
+    "mitre": [
+      "T1059.001",
+      "T1562.001",
+      "T1069.002"
+    ],
+    "severity_hint": "high",
+    "expected": "escalate"
+  }
+]

@@ -1,6 +1,6 @@
 # Workflow 2 — Alert Auto-Triage ⭐
 
-**The flagship.** This rebuilds my [triage-guard](https://github.com/inayat-engineer) alert-triage concept inside a real automation tool. A raw security alert (Sigma / EDR style) comes in → it gets deduped, enriched, scored, and routed: high severity is escalated (ticket + notify); everything else is auto-closed.
+**The flagship.** This rebuilds my [triage-guard](https://github.com/inayat-engineer/triage-guard) alert-triage concept inside a real automation tool. A raw security alert (Sigma / EDR style) comes in → it gets deduped, enriched, scored, and routed: high severity is escalated (ticket + notify); everything else is auto-closed.
 
 ```
 Webhook → Dedup → [dup?] → Enrich (ISC) → Severity score → [band?] → Escalate | Auto-close
@@ -42,13 +42,13 @@ Rule-based score (the core of the triage logic):
 
 | Signal | Points |
 |--------|--------|
-| High IP reputation (reports > 50 or on a threat feed) | +40 |
-| Some IP signal (reports > 0 or attacks > 0) | +20 |
-| High-risk MITRE technique (T1059 / T1486 / T1003 / T1490 / T1047) | +30 |
-| Crown-jewel host (`DC-01`, `FILESRV-02`) or privileged user (`svc_backup`, `sysadmin`, …) | +20 |
+| High IP reputation (reports > 50 or on ≥ 3 threat feeds) | +40 |
+| Some IP signal (reported, attacked, or on ≥ 1 feed) | +20 |
+| High-risk MITRE technique (execution, cred access, defense evasion, lateral movement, persistence, exploitation, impact — curated list in [`tools/scoring.mjs`](../../tools/scoring.mjs)) | +30 |
+| Crown-jewel host (`DC-01`, `FILESRV-02`, or any domain controller) or privileged user (`svc_backup`, `sysadmin`, …) | +20 |
 | Source `severity_hint` == high | +15 |
 
-Banding: `score ≥ 60 → high`, `30–59 → medium`, `< 30 → low`. The node also returns a `factors` array explaining the score (great for the analyst note and the demo).
+Banding: `score ≥ 60 → high`, `30–59 → medium`, `< 30 → low`; `low → auto-close`, otherwise `escalate`. The node returns a `factors` array explaining the score (great for the analyst note). Pure *discovery* techniques (e.g. `T1069`, `T1087`) are intentionally **not** in the high-risk list — see [Evaluation](../../README.md#evaluation) for the trade-off that choice makes.
 
 > **AI upgrade (optional):** drop in an AI node after scoring to write a one-line natural-language summary of the alert. Good talking point; not required.
 
@@ -57,20 +57,24 @@ Banding: `score ≥ 60 → high`, `30–59 → medium`, `< 30 → low`. The node
 
 ---
 
-## The payoff metric
-Fire the whole `sample-data/batch/` set (10 alerts, one a deliberate duplicate). Actual run of this logic against the **live** SANS ISC feed:
+## The payoff
+
+**Validated, not illustrative.** The scorer is measured against **115 human-labelled incidents** from [triage-guard](https://github.com/inayat-engineer/triage-guard): **93% accuracy, 100% precision, 92% recall** (`node tools/eval.mjs`). The 8 misses are all pure-discovery alerts — a deliberate trade-off. Full write-up in the repo's [Evaluation](../../README.md#evaluation) section.
+
+**Live demo batch.** Fire the `sample-data/batch/` set (10 alerts, one a deliberate duplicate) against the live SANS ISC feed:
 
 ```
-a01  EDR-2026-11001  45.95.147.23   feeds=2  score=70  high  -> ESCALATE   [IP rep, MITRE T1059, crown-jewel]
-a02  EDR-2026-11002  185.220.101.4  feeds=5  score=105 high  -> ESCALATE   [IP rep, MITRE T1003, crown-jewel, sev-high]
-a03  EDR-2026-11003  91.219.236.18  feeds=0  score=65  high  -> ESCALATE   [MITRE T1486, crown-jewel, sev-high]
-a04..a09                             (internal IPs / low-risk)  low  -> auto-close
-a10  EDR-2026-11004  (duplicate of a04)                              -> DROPPED
+a01  EDR-2026-11001  45.95.147.23   feeds=2  score=70  high    -> ESCALATE   [IP rep, MITRE T1059, crown-jewel]
+a02  EDR-2026-11002  185.220.101.4  feeds=5  score=105 high    -> ESCALATE   [IP rep, MITRE T1003, crown-jewel, sev-high]
+a03  EDR-2026-11003  91.219.236.18  feeds=0  score=65  high    -> ESCALATE   [MITRE T1486, crown-jewel, sev-high]
+a06  EDR-2026-11006  10.4.11.20     feeds=0  score=50  medium  -> ESCALATE   [MITRE T1053 scheduled task, privileged user]
+a04,a05,a07,a08,a09  (internal IPs / low-risk)              low     -> auto-close
+a10  EDR-2026-11004  (duplicate of a04)                             -> DROPPED
 
-Result: escalated=3  auto-closed=6  dropped=1  (of 10 fired)
+Result: escalated=4  auto-closed=5  dropped=1  (of 10 fired)
 ```
 
-**70% of the queue handled with zero analyst time** — escalate what matters, auto-close the noise. Reproduce it yourself without n8n: `node tools/triage-sim.mjs` (same scoring, live feed). Live IP-reputation can shift over time, so your numbers may vary slightly.
+**Half the queue auto-closed with zero analyst time, and 1 duplicate suppressed** — so 6 of 10 needed no manual triage. Reproduce it yourself without n8n: `node tools/triage-sim.mjs` (same shared scorer, live feed). Live IP-reputation shifts over time, so your exact scores may vary.
 
 ## Credentials
 No key needed for the ISC demo. Any AbuseIPDB / ticketing key goes in an n8n **credential** or env var, referenced from the node — never hard-coded, never committed.

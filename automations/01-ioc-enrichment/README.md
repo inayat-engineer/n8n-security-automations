@@ -24,19 +24,19 @@ Import file: [`../../workflows/01-ioc-enrichment.json`](../../workflows/01-ioc-e
 - Keyless. Returns `ip.count` (reports), `ip.attacks`, `ip.threatfeeds`, `ip.asname`, `ip.ascountry`.
 
 ### 3. Code — "Build Verdict"
-Turns the raw feed into a clean verdict object:
+Turns the raw feed into a clean verdict object (real output for a known Tor exit):
 ```json
 {
-  "indicator": "45.95.147.23",
+  "indicator": "185.220.101.4",
   "type": "ip",
   "verdict": "malicious",
-  "confidence": 90,
-  "signals": { "reports": 1200, "attacks": 40, "threat_feeds": ["..."], "as": "...", "country": "..." },
+  "confidence": 60,
+  "signals": { "reports": 0, "attacks": 0, "threat_feeds": ["blocklistde21", "ciarmy", "shodan", "..."], "as": "...", "country": "..." },
   "sources": ["SANS ISC DShield"],
   "checked_at": "2026-12-25T09:14:00Z"
 }
 ```
-Scoring: `reports` and `attacks` add confidence; presence on any threat feed adds 40. `confidence ≥ 60 → malicious`, `≥ 20 → suspicious`, else `clean`. Non-IP types return `unknown` (ISC is IP-only).
+Scoring: `reports` adds up to +50, `attacks` up to +30; being on **≥ 3** threat feeds adds +60, **≥ 1** adds +40 (confidence caps at 100). `confidence ≥ 60 → malicious`, `≥ 20 → suspicious`, else `clean`. Non-IP types return `unknown` (ISC is IP-only). ISC often returns `count`/`attacks` as `null`, so threat-feed membership is the main signal — which is why it's weighted.
 
 ---
 
