@@ -55,7 +55,7 @@ Banding: `score ≥ 60 → high`, `30–59 → medium`, `< 30 → low`; `low →
 > **AI upgrade (optional):** drop in an AI node after scoring to write a one-line natural-language summary of the alert. Good talking point; not required.
 
 ### 6. IF — "Route by Band"
-`{{ $json.band }}` equals `high` → **Escalate (ticket + notify)**; else → **Auto-close (log)**. Each terminal node emits a disposition object.
+`{{ $json.band }}` is **not** `low` (i.e. `medium` or `high`) → **Escalate (ticket + notify)**; `low` → **Auto-close (log)**. Each terminal node emits a disposition object. (Escalating `medium` too is the whole point of a three-band score — routing only `high` would auto-close most true positives.)
 
 ---
 
