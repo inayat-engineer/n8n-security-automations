@@ -1,7 +1,13 @@
 # Screenshots & demo GIFs
 
-Add here:
-- `01-ioc-canvas.png`, `02-triage-canvas.png` — the workflow canvas in n8n
-- `01-ioc-demo.gif`, `02-triage-demo.gif` — 30–60s screen recording of an execution
+Captured from the workflows running locally in n8n (v1.123) against the live SANS ISC feed.
 
-Link them from the top-level README and the per-workflow guides once added.
+| File | What it shows |
+|------|---------------|
+| `01-ioc-canvas.jpg` | IOC Enrichment workflow, a successful run (all nodes green) |
+| `01-ioc-verdict.jpg` | The Build Verdict node — input ISC data + output verdict (`malicious`, 60) |
+| `01-ioc-demo.gif` | A run of the IOC workflow end to end |
+| `02-triage-canvas.jpg` | Alert Auto-Triage workflow, full branching layout |
+| `02-triage-run.jpg` | A run that routes to **Escalate** (dedup → enrich → score → route) |
+| `02-triage-scoring.jpg` | The Severity Score node output — `score: 105, band: high`, with factors |
+| `02-triage-demo.gif` | A run of the triage workflow routing a high-severity alert |

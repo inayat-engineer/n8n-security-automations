@@ -6,6 +6,8 @@
 Webhook → Dedup → [dup?] → Enrich (ISC) → Severity score → [band?] → Escalate | Auto-close
 ```
 
+![Alert Auto-Triage canvas](../../screenshots/02-triage-canvas.jpg)
+
 Import file: [`../../workflows/02-alert-auto-triage.json`](../../workflows/02-alert-auto-triage.json).
 
 ---

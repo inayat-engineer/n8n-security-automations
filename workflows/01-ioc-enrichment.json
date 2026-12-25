@@ -20,7 +20,7 @@
         "method": "GET",
         "url": "=https://isc.sans.edu/api/ip/{{ $json.body.indicator }}?json",
         "options": {
-          "response": { "response": { "neverError": true } }
+          "response": { "response": { "neverError": true, "responseFormat": "json" } }
         }
       },
       "id": "node-http-isc",
@@ -33,7 +33,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Build a verdict from the SANS ISC DShield enrichment.\n// ISC returns { ip: { count, attacks, threatfeeds, asname, ascountry, ... } }\nconst input = $input.first().json;\nconst ioc = $('Receive IOC').first().json.body || {};\nconst indicator = ioc.indicator || '';\nconst type = ioc.type || 'ip';\n\nconst ipData = (input && input.ip) ? input.ip : {};\nconst reports = Number(ipData.count || 0);\nconst attacks = Number(ipData.attacks || 0);\nconst threatfeeds = ipData.threatfeeds ? Object.keys(ipData.threatfeeds) : [];\n\n// Scoring: reports/attacks + presence on any threat feed\nlet confidence = 0;\nif (reports > 0) confidence += Math.min(reports, 50);\nif (attacks > 0) confidence += Math.min(attacks, 30);\nif (threatfeeds.length >= 3) confidence += 60;\nelse if (threatfeeds.length >= 1) confidence += 40;\nconfidence = Math.min(confidence, 100);\n\nlet verdict = 'clean';\nif (confidence >= 60) verdict = 'malicious';\nelse if (confidence >= 20) verdict = 'suspicious';\n\nif (type !== 'ip') {\n  verdict = 'unknown';\n  confidence = 0;\n}\n\nreturn [{ json: {\n  indicator,\n  type,\n  verdict,\n  confidence,\n  signals: {\n    reports,\n    attacks,\n    threat_feeds: threatfeeds,\n    as: ipData.asname || null,\n    country: ipData.ascountry || null\n  },\n  sources: ['SANS ISC DShield'],\n  note: type !== 'ip' ? 'ISC covers IPs only — add URLhaus for URL/hash enrichment' : undefined,\n  checked_at: new Date().toISOString()\n}}];"
+        "jsCode": "// Build a verdict from the SANS ISC DShield enrichment.\n// ISC returns { ip: { count, attacks, threatfeeds, asname, ascountry, ... } }\nconst raw = $input.first().json;\nconst input = (raw && typeof raw.data === 'string') ? JSON.parse(raw.data) : (raw || {});\nconst ioc = $('Receive IOC').first().json.body || {};\nconst indicator = ioc.indicator || '';\nconst type = ioc.type || 'ip';\n\nconst ipData = (input && input.ip) ? input.ip : {};\nconst reports = Number(ipData.count || 0);\nconst attacks = Number(ipData.attacks || 0);\nconst threatfeeds = ipData.threatfeeds ? Object.keys(ipData.threatfeeds) : [];\n\n// Scoring: reports/attacks + presence on any threat feed\nlet confidence = 0;\nif (reports > 0) confidence += Math.min(reports, 50);\nif (attacks > 0) confidence += Math.min(attacks, 30);\nif (threatfeeds.length >= 3) confidence += 60;\nelse if (threatfeeds.length >= 1) confidence += 40;\nconfidence = Math.min(confidence, 100);\n\nlet verdict = 'clean';\nif (confidence >= 60) verdict = 'malicious';\nelse if (confidence >= 20) verdict = 'suspicious';\n\nif (type !== 'ip') {\n  verdict = 'unknown';\n  confidence = 0;\n}\n\nreturn [{ json: {\n  indicator,\n  type,\n  verdict,\n  confidence,\n  signals: {\n    reports,\n    attacks,\n    threat_feeds: threatfeeds,\n    as: ipData.asname || null,\n    country: ipData.ascountry || null\n  },\n  sources: ['SANS ISC DShield'],\n  note: type !== 'ip' ? 'ISC covers IPs only — add URLhaus for URL/hash enrichment' : undefined,\n  checked_at: new Date().toISOString()\n}}];"
       },
       "id": "node-code-verdict",
       "name": "Build Verdict",

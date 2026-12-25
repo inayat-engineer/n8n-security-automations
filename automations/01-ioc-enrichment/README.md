@@ -6,6 +6,8 @@
 Webhook  →  Enrich (SANS ISC DShield)  →  Build verdict
 ```
 
+![IOC Enrichment canvas](../../screenshots/01-ioc-canvas.jpg)
+
 Import file: [`../../workflows/01-ioc-enrichment.json`](../../workflows/01-ioc-enrichment.json). Build time if recreating by hand: ~30–60 min.
 
 ---

@@ -19,6 +19,22 @@ Everything here runs **locally with no account and no paid API** — the enrichm
 
 The importable workflows live in [`workflows/`](workflows/). Each `automations/` folder has the build guide and the exact node configs.
 
+## Demo
+
+**Alert Auto-Triage** routing a high-severity alert end to end (dedup → enrich → score → route → escalate):
+
+![Alert Auto-Triage run](screenshots/02-triage-demo.gif)
+
+The **Severity Score** node output for that alert — `score: 105, band: high`, with the factors that drove it:
+
+![Severity scoring output](screenshots/02-triage-scoring.jpg)
+
+**IOC Enrichment** returning a verdict for a known Tor exit node (`malicious`, confidence 60):
+
+![IOC Enrichment verdict](screenshots/01-ioc-verdict.jpg)
+
+More in [`screenshots/`](screenshots/).
+
 ## Run it in 60 seconds
 
 ```bash
