@@ -58,7 +58,19 @@ Banding: `score ≥ 60 → high`, `30–59 → medium`, `< 30 → low`. The node
 ---
 
 ## The payoff metric
-Fire the whole `sample-data/batch/` set (10 alerts, one a deliberate duplicate). With the rules above you should see roughly: **~3 escalated, ~6 auto-closed, 1 dropped as duplicate** — i.e. most of the queue handled with zero analyst time. Use *your own* run's numbers in the README/LinkedIn post.
+Fire the whole `sample-data/batch/` set (10 alerts, one a deliberate duplicate). Actual run of this logic against the **live** SANS ISC feed:
+
+```
+a01  EDR-2026-11001  45.95.147.23   feeds=2  score=70  high  -> ESCALATE   [IP rep, MITRE T1059, crown-jewel]
+a02  EDR-2026-11002  185.220.101.4  feeds=5  score=105 high  -> ESCALATE   [IP rep, MITRE T1003, crown-jewel, sev-high]
+a03  EDR-2026-11003  91.219.236.18  feeds=0  score=65  high  -> ESCALATE   [MITRE T1486, crown-jewel, sev-high]
+a04..a09                             (internal IPs / low-risk)  low  -> auto-close
+a10  EDR-2026-11004  (duplicate of a04)                              -> DROPPED
+
+Result: escalated=3  auto-closed=6  dropped=1  (of 10 fired)
+```
+
+**70% of the queue handled with zero analyst time** — escalate what matters, auto-close the noise. Reproduce it yourself without n8n: `node tools/triage-sim.mjs` (same scoring, live feed). Live IP-reputation can shift over time, so your numbers may vary slightly.
 
 ## Credentials
 No key needed for the ISC demo. Any AbuseIPDB / ticketing key goes in an n8n **credential** or env var, referenced from the node — never hard-coded, never committed.

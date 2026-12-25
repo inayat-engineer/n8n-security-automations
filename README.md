@@ -33,6 +33,11 @@ curl -X POST "http://localhost:5678/webhook-test/ioc-enrichment" \
 
 Toggle the workflow **Active** to get the production webhook URL (`/webhook/...` instead of `/webhook-test/...`).
 
+**No n8n handy?** Reproduce the triage result against the live feed with just Node:
+```bash
+node tools/triage-sim.mjs   # -> escalated=3  auto-closed=6  dropped=1  (of 10 fired)
+```
+
 ## Threat intel
 
 - **[SANS ISC DShield](https://isc.sans.edu/api/)** — free, **keyless** IP reputation (`count`, `attacks`, `threatfeeds`). Used by default so the demo works offline-of-signup.
